@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import { site } from '../data/site';
+const links = [
+  ['Email', site.email, `mailto:${site.email}`],
+  ['LinkedIn', 'linkedin.com/in/shaffna-mushtaq', site.linkedin],
+  ['GitHub', 'github.com/shaffna', site.github],
+  ['Resume', 'Google Docs', site.resume],
+];
+---
+<Base theme="dark" title={`Contact | ${site.name}`} description="Contact Shaffna Mushtaq, Quality Assurance Analyst in Chennai, India, by email, LinkedIn or GitHub.">
+  <div class="contact-page">
+    <Closing heading="h1" />
+    <section class="services" aria-label="Contact details">
+      {links.map(([label, text, href]) => (
+        <div class="service main-grid" data-service>
+          <div class="divider"></div>
+          <h2 class="h4 service-title">{label}</h2>
+          <div class="service-body"><div class="service-inner h4">
+            <a class="line-link" href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{text}{href.startsWith('http') && <span class="sr"> (opens in a new tab)</span>}</a>
+          </div></div>
+        </div>
+      ))}
+    </section>
+  </div>
+</Base>

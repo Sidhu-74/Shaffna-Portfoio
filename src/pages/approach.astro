@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Service from '../components/Service.astro';
+import Closing from '../components/Closing.astro';
+import { site } from '../data/site';
+import { approach } from '../data/approach';
+---
+<Base title={`Approach | ${site.name}`} description="How Shaffna Mushtaq tests software: understand, plan, execute, document, validate and collaborate.">
+  <section class="page-head"><h1 class="h1" style="--fit:16.9vw">Approach</h1></section>
+  <section class="statement"><p class="h3" data-lines>{approach.heading}</p></section>
+  <section class="services roomy" aria-label="Steps">
+    {approach.steps.map(([t, d], i) => <Service level="h2" title={`${i + 1}. ${t}`} id={`step-${i}`}><p>{d}</p></Service>)}
+  </section>
+  <div data-dark><Closing /></div>
+</Base>

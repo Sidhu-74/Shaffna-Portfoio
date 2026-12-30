@@ -1,0 +1,20 @@
+---
+import { site } from '../data/site';
+interface Props { heading?: 'h1' | 'h2' }
+const { heading: H = 'h2' } = Astro.props;
+---
+<section class="cta" aria-labelledby="cta-title">
+  <H id="cta-title" class="cta-title">
+    <span class="details cta-label" data-title>Let's make software</span>{' '}
+    <span class="h1" data-lines>more reliable.</span>
+  </H>
+  <div class="cta-row">
+    <a class="button" href={`mailto:${site.email}`} aria-label={`Let's talk: email ${site.email}`}>
+      <span class="button-bg"></span>
+      <span class="button-text h3" aria-hidden="true"><span>Let's Talk</span><span>Let's Talk</span></span>
+    </a>
+    <a class="scroll-top" href="#top" data-magnetic aria-label="Back to top">
+      <svg width="55" height="81" viewBox="0 0 55 81" fill="none" stroke="currentColor" aria-hidden="true"><path d="M27.5 1v80M27.5 1l27 27M27.5 1l-27 27" /></svg>
+    </a>
+  </div>
+</section>

@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import Plate from '../components/Plate.astro';
+import Service from '../components/Service.astro';
+import Mark from '../components/Mark.astro';
+import ProjectIndex from '../components/ProjectIndex.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import Closing from '../components/Closing.astro';
+import { conversionRate, portrait, site, url } from '../data/site';
+import { preview } from '../data/approach';
+import { marquee } from '../data/info';
+const [first, last] = site.name.split(' ');
+---
+<Base intro title={`${site.name} | ${site.role}`} description={site.headline}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class:list={['hero-plate', { photo: portrait }]}>
+      {portrait
+        ? <img src={url(portrait.src)} alt={portrait.alt} width="484" height="660" fetchpriority="high" />
+        : <Plate letter="S" tone="dark" />}
+    </div>
+    <h1 id="hero-title" class="h1"><span>{first}</span> <span>{last}</span></h1>
+  </section>
+
+  <section class="statement">
+    <h2 class="h3" data-lines>{site.headline}</h2>
+  </section>
+
+  <section class="main-grid intro-grid">
+    <div class="h4 col-left" data-lines>{site.role}</div>
+    <div class="text col-right" data-fade>
+      <p>{site.intro}</p>
+      <ul class="inline-list">
+        <li>{site.location}</li>
+        <li><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href={site.github} target="_blank" rel="noopener">GitHub<span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href={site.resume} target="_blank" rel="noopener">Resume<span class="sr"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+    {conversionRate && (
+      <>
+        <div class="h4 col-left">Conversion rate</div>
+        <div class="col-right">
+          <p class="h3">{conversionRate.value}</p>
+          <p class="text">{conversionRate.period}. {conversionRate.denominator}. {conversionRate.source}.</p>
+        </div>
+      </>
+    )}
+  </section>
+
+  <section class="marquees" aria-label="Tools">
+    {marquee.map((row, i) => (
+      <ul class:list={['marquee', { reverse: i === 1 }]}>
+        {row.map((t) => <li><Mark tool={t} /><span>{t.name}</span></li>)}
+      </ul>
+    ))}
+  </section>
+
+  <section class="stage" aria-hidden="true">
+    <div class="stage-panel">
+      <div class="stage-row"><span class="details">Expected</span><div class="word"><span>Reliable</span></div></div>
+      <div class="stage-row"><span class="details">Actual</span><div class="word"><span>Reliable</span></div></div>
+    </div>
+  </section>
+
+  <section class="approach-preview" aria-labelledby="approach-title">
+    <h2 id="approach-title" class="h3 centred" data-lines>{preview.heading}</h2>
+    <div class="services">
+      {preview.steps.map(([t, d], i) => <Service title={t} id={`step-${i}`} collapsible><p>{d}</p></Service>)}
+    </div>
+    <p class="more"><a class="details" href={url('/approach')}>Read the full approach</a></p>
+  </section>
+
+  <section class="index-section" data-dark aria-labelledby="index-title">
+    <h2 id="index-title" class="details" data-title>Selected projects</h2>
+    <ProjectIndex />
+    <ExperienceTimeline />
+    <p class="h3 centred closing" data-lines>{site.closing}</p>
+  </section>
+
+  <Closing />
+</Base>

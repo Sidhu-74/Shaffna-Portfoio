@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Service from '../components/Service.astro';
+import ToolList from '../components/ToolList.astro';
+import Closing from '../components/Closing.astro';
+import { site } from '../data/site';
+import { education, experience, languages, learning, motivation, skills, stack, summary } from '../data/info';
+---
+<Base title={`Info | ${site.name}`} description="Profile, education, tech stack and testing skills of Shaffna Mushtaq, Quality Assurance Analyst in Chennai, India.">
+  <section class="page-head"><h1 class="h1" style="--fit:19.2vw">Info</h1></section>
+
+  <section class="statement"><p class="h3" data-lines>{motivation}</p></section>
+
+  <section class="main-grid intro-grid">
+    <h2 class="h4 col-left" data-lines>Profile</h2>
+    <div class="text col-right" data-fade>
+      <p>{summary}</p>
+      <ul class="inline-list">
+        <li>{site.location}</li>
+        <li><a href={site.resume} target="_blank" rel="noopener">Resume<span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href={site.github} target="_blank" rel="noopener">GitHub<span class="sr"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  {experience.length > 0 && (
+    <section class="services" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="h3 section-title" data-lines>Experience</h2>
+      {experience.map((e, i) => (
+        <Service title={e.company} id={`exp-${i}`}>
+          <p>{e.title}, {e.dates}</p>
+          <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
+        </Service>
+      ))}
+    </section>
+  )}
+
+  <section class="services" aria-labelledby="education-title">
+    <h2 id="education-title" class="h3 section-title" data-lines>Education and training</h2>
+    {education.map((e, i) => <Service title={e.title} id={`edu-${i}`}><p>{e.detail}</p></Service>)}
+  </section>
+
+  <section class="services" aria-labelledby="stack-title">
+    <h2 id="stack-title" class="h3 section-title" data-lines>Tech stack</h2>
+    {stack.map((g, i) => <Service title={g.group} id={`stack-${i}`}><ToolList tools={g.tools} /></Service>)}
+    <Service title="Currently learning" id="learning"><ToolList tools={learning} /></Service>
+  </section>
+
+  <section class="services" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="h3 section-title" data-lines>Skills</h2>
+    {skills.map((g, i) => <Service title={g.group} id={`skills-${i}`}><ToolList tools={g.tools} /></Service>)}
+    <Service title="Programming languages" id="languages">
+      <ul class="inline-list flush">{languages.map((l) => <li>{l.name}{l.note && ` — ${l.note}`}</li>)}</ul>
+    </Service>
+  </section>
+
+  <div data-dark><Closing /></div>
+</Base>

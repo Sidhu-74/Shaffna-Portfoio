@@ -1,0 +1,15 @@
+---
+/** Monochrome brand logo (official path) or neutral line icon. Decorative: the text label sits beside it. */
+import * as lucide from 'lucide-static';
+import type { Tool } from '../data/info';
+interface Props { tool: Tool }
+const { tool } = Astro.props;
+const raw = tool.icon ? (lucide as unknown as Record<string, string>)[tool.icon] : undefined;
+if (tool.icon && !raw) throw new Error(`Unknown icon: ${tool.icon}`);
+const inner = raw?.replace(/^[\s\S]*?<svg[^>]*>/, '').replace('</svg>', '');
+---
+{tool.logo ? (
+  <svg class="mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={tool.logo} /></svg>
+) : (
+  <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={inner} />
+)}

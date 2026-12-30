@@ -1,0 +1,40 @@
+---
+import { projects } from '../data/projects';
+import { url } from '../data/site';
+interface Props { heading?: 'h2' | 'h3' }
+const { heading: H = 'h3' } = Astro.props;
+---
+<ul class="projects">
+  {projects.map((p) => (
+    <li class="project-item">
+      <a class="project-card" href={url(`/projects/${p.slug}`)} data-project>
+        <span class="project">
+          <span class="project-title-wrap">
+            <H class="project-title h2">{p.indexTitle}</H>
+            <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8" />
+            </svg>
+          </span>
+          <span class="details project-descriptor">{p.descriptor}</span>
+        </span>
+        <span class="project-summary main-grid">
+          <span class="summary-col">
+            <span class="details summary-label">Before</span>
+            <span class="h4 summary-value">{p.before.value}</span>
+            <span class="details summary-note">{p.before.note}</span>
+          </span>
+          <span class="summary-col">
+            <span class="details summary-label">After</span>
+            <span class="h4 summary-value">{p.after.value}</span>
+            <span class="details summary-note">{p.after.note}</span>
+          </span>
+          <span class="summary-col">
+            <span class="details summary-label">Performance</span>
+            <span class="h4 summary-value">{p.performance.value}</span>
+            <span class="details summary-note">{p.performance.note}</span>
+          </span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

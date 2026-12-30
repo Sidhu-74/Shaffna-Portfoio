@@ -1,0 +1,24 @@
+---
+/**
+ * Typographic plate: a clean, centered letterform standing where the
+ * reference uses photography. It is artwork, not product UI.
+ */
+import type { Defect, Tone } from '../data/projects';
+interface Props { letter: string; defect?: Defect; tone: Tone; view?: 'full' | 'detail' | 'serif'; class?: string }
+const { letter, tone, view = 'full', class: cls } = Astro.props;
+const colours = {
+  dark: ['#000', '#fff'],
+  grey: ['#4c4c4c', '#fff'],
+  light: ['#ededed', '#000'],
+}[tone];
+const [bg, fg] = colours;
+const box = view === 'detail' ? '132 250 200 160' : '0 0 484 660';
+const serif = view === 'serif';
+const size = serif ? 420 : 330;
+---
+<svg class:list={['plate', cls]} viewBox={box} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <rect x="-2000" y="-2000" width="4484" height="4660" fill={bg} />
+  <g class="art" fill={fg}>
+    <text x="242" y="330" text-anchor="middle" dominant-baseline="central" font-size={size} class={serif ? 'plate-serif' : 'plate-sans'}>{letter}</text>
+  </g>
+</svg>

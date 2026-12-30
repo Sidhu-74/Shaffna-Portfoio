@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectIndex from '../../components/ProjectIndex.astro';
+import Closing from '../../components/Closing.astro';
+import { site } from '../../data/site';
+---
+<Base theme="dark" title={`Index | ${site.name}`} description="QA case studies by Shaffna Mushtaq: Admission & Lead CRM, Business Operations ERP, Healthcare Web Platform and Android Mobile App.">
+  <section class="page-head"><h1 class="h1" style="--fit:19.2vw">Index</h1></section>
+  <section class="index-section" aria-labelledby="case-title">
+    <h2 id="case-title" class="details" data-title>Case studies</h2>
+    <ProjectIndex />
+  </section>
+  <Closing />
+</Base>

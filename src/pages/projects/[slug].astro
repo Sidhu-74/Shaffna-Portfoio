@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import Plate from '../../components/Plate.astro';
+import { site, url } from '../../data/site';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prev: projects[(i - 1 + projects.length) % projects.length],
+      next: projects[(i + 1) % projects.length],
+    },
+  }));
+}
+const { project: p, prev, next } = Astro.props;
+---
+<Base title={`${p.title} | ${site.name}`} description={p.description}>
+  <article>
+    <div class="case-hero"><Plate {...p.plate} class="case-plate" /></div>
+
+    <div class="case main-grid">
+      <h1 class="h3 col-right" data-lines>{p.title}</h1>
+      <p class="h4 col-right case-descriptor" data-lines>{p.descriptor}</p>
+
+      <h2 class="h4 col-left" data-lines>Domain</h2>
+      <p class="text col-right" data-fade>{p.domain}</p>
+
+      {p.context && <><h2 class="h4 col-left" data-lines>Project context</h2><p class="text col-right" data-fade>{p.context}</p></>}
+      {p.objective && <><h2 class="h4 col-left" data-lines>QA objective</h2><p class="text col-right" data-fade>{p.objective}</p></>}
+      {p.scope && <><h2 class="h4 col-left" data-lines>Scope of testing</h2><ul class="text col-right rows" data-fade>{p.scope.map((s) => <li>{s}</li>)}</ul></>}
+      {p.responsibilities && <><h2 class="h4 col-left" data-lines>Role and responsibilities</h2><ul class="text col-right rows" data-fade>{p.responsibilities.map((s) => <li>{s}</li>)}</ul></>}
+      {p.approach && <><h2 class="h4 col-left" data-lines>Testing approach</h2><p class="text col-right" data-fade>{p.approach}</p></>}
+    </div>
+
+    <section class="services" aria-labelledby="compare-title">
+      <h2 id="compare-title" class="h3 section-title" data-lines>Before &amp; after testing</h2>
+      <div class="service main-grid" data-service>
+        <div class="divider"></div>
+        <h3 class="h4 service-title">Before</h3>
+        <div class="service-body"><p class="service-inner h3">{p.before.value}</p><p class="details summary-note">{p.before.note}</p></div>
+      </div>
+      <div class="service main-grid" data-service>
+        <div class="divider"></div>
+        <h3 class="h4 service-title">After</h3>
+        <div class="service-body"><p class="service-inner h3">{p.after.value}</p><p class="details summary-note">{p.after.note}</p></div>
+      </div>
+      <div class="service main-grid" data-service>
+        <div class="divider"></div>
+        <h3 class="h4 service-title">Performance</h3>
+        <div class="service-body"><p class="service-inner h3">{p.performance.value}</p><p class="details summary-note">{p.performance.note}</p></div>
+      </div>
+    </section>
+
+    {p.statement && (
+      <section class="statement"><h2 class="sr">Verified finding</h2><p class="h3" data-lines>{p.statement}</p></section>
+    )}
+
+    {p.measurements && (
+      <section class="services" aria-labelledby="measure-title">
+        <h2 id="measure-title" class="h3 section-title" data-lines>Recorded measurements</h2>
+        <div class="measures">
+          {p.measurements.map((m) => (
+            <div class="service main-grid" data-service>
+              <div class="divider"></div>
+              <h3 class="h4 service-title">{m.label}</h3>
+              <div class="service-body"><p class="service-inner h3">{m.value}</p></div>
+            </div>
+          ))}
+        </div>
+        <div class="main-grid"><p class="text col-right">{p.measurementsNote}</p></div>
+      </section>
+    )}
+
+    <div class="case main-grid">
+      {p.findings && <><h2 class="h4 col-left" data-lines>Findings identified</h2><ul class="h4 col-right rows" data-fade>{p.findings.map((s) => <li>{s}</li>)}</ul></>}
+      {p.analysis && <><h2 class="h4 col-left" data-lines>Analysis topics</h2><ul class="text col-right rows" data-fade>{p.analysis.map((s) => <li>{s}</li>)}</ul></>}
+      {p.tools && <><h2 class="h4 col-left" data-lines>Tools</h2><ul class="text col-right rows" data-fade>{p.tools.map((s) => <li>{s}</li>)}</ul></>}
+      {p.contribution && <><h2 class="h4 col-left" data-lines>Contribution</h2><p class="text col-right" data-fade>{p.contribution}</p></>}
+    </div>
+  </article>
+
+  <nav class="next-section" data-dark aria-label="More case studies">
+    <a class="next-link" href={url(`/projects/${next.slug}`)} data-next>
+      <span class="details" data-title>{next.title}</span>
+      <span class="next-plate"><Plate {...next.plate} tone={next.plate.tone === 'dark' ? 'grey' : next.plate.tone} /></span>
+      <span class="h1"><span>Next</span> <span>study</span></span>
+    </a>
+    <div class="next-foot">
+      <a class="details line-link next-prev" href={url(`/projects/${prev.slug}`)}>Previous study: {prev.title}</a>
+      <a class="scroll-top" href="#top" data-magnetic aria-label="Back to top">
+        <svg width="55" height="81" viewBox="0 0 55 81" fill="none" stroke="currentColor" aria-hidden="true"><path d="M27.5 1v80M27.5 1l27 27M27.5 1l-27 27" /></svg>
+      </a>
+    </div>
+  </nav>
+</Base>

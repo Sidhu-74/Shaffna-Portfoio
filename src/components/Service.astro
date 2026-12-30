@@ -1,0 +1,17 @@
+---
+/** Divider row: title left, text right. Collapses to an accordion on small screens when `collapsible`. */
+interface Props { title: string; id: string; collapsible?: boolean; level?: 'h2' | 'h3' }
+const { title, id, collapsible = false, level: H = 'h3' } = Astro.props;
+---
+<div class:list={['service main-grid', { collapsible }]} data-service>
+  <div class="divider"></div>
+  <H class="h4 service-title">
+    {collapsible ? (
+      <button type="button" class="service-toggle" tabindex="-1" aria-expanded="true" aria-controls={id}>
+        <span>{title}</span>
+        <svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24M4 16h24" stroke="currentColor" fill="none" /></svg>
+      </button>
+    ) : title}
+  </H>
+  <div class="service-body" id={id}><div class="service-inner text"><slot /></div></div>
+</div>

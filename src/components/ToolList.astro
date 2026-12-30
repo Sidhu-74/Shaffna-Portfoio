@@ -1,0 +1,11 @@
+---
+import Mark from './Mark.astro';
+import type { Tool } from '../data/info';
+interface Props { tools: Tool[] }
+const { tools } = Astro.props;
+---
+<ul class="tool-list">
+  {tools.map((t) => (
+    <li><Mark tool={t} /><span>{t.name}{t.note && <span class="note"> — {t.note}</span>}</span></li>
+  ))}
+</ul>

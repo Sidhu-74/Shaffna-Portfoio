@@ -1,0 +1,108 @@
+---
+import '@fontsource-variable/inter-tight/index.css';
+import '@fontsource-variable/roboto-mono/index.css';
+import '../styles/global.css';
+import serif from '../assets/fonts/roboto-serif-condensed-light.woff2?url';
+import { siAndroid, siGooglechrome, siPostman, siSelenium } from 'simple-icons';
+import Plate from '../components/Plate.astro';
+import { nav, portrait, site, url } from '../data/site';
+interface Props {
+  title: string;
+  description: string;
+  theme?: 'light' | 'dark';
+  intro?: boolean;
+  noindex?: boolean;
+}
+const { title, description, theme = 'light', intro = false, noindex = false } = Astro.props;
+const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
+const canonical = Astro.site && !noindex ? new URL(path, Astro.site).href : undefined;
+const og = Astro.site ? new URL(url(portrait ? portrait.src : '/og.png'), Astro.site).href : undefined;
+const active = (href: string) => {
+  const full = url(href);
+  return path === full || path.startsWith(full + '/');
+};
+const [first, last] = site.name.split(' ');
+const introCards: ({ logo: string } | null)[] = [
+  { logo: siSelenium.path },
+  { logo: siGooglechrome.path },
+  null,
+  { logo: siAndroid.path },
+  { logo: siPostman.path },
+];
+---
+<!doctype html>
+<html lang="en" data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {og && <meta property="og:image" content={og} />}
+    {og && <meta property="og:image:width" content="1200" />}
+    {og && <meta property="og:image:height" content={portrait ? '1600' : '630'} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
+    <script is:inline define:vars={{ intro }}>
+      (() => {
+        const c = document.documentElement.classList;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        c.add('motion');
+        if (intro) c.add('intro');
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    {intro && (
+      <div class="preloader" aria-hidden="true">
+        <div class="welcome details"><div class="holder"><span>{site.name}</span><span>Quality assurance</span><span>Welcome</span></div></div>
+        <div class="intro-plates">
+          {introCards.map((c) => (
+            <div class:list={['intro-plate', { centre: !c }]}>
+              {c ? (
+                <div class="intro-stat">
+                  <svg class="intro-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={c.logo} /></svg>
+                </div>
+              ) : portrait ? (
+                <img src={url(portrait.src)} alt="" width="484" height="660" />
+              ) : (
+                <Plate letter="S" tone="light" />
+              )}
+            </div>
+          ))}
+        </div>
+        <div class="counter h3">0%</div>
+      </div>
+    )}
+    <header class="site-header">
+      <a href={url('/')} class="logo details" aria-label={`${site.name}, home`}>
+        <span aria-hidden="true">{[...first].map((c, i) => <span class:list={['char', { keep: i === 0 }]}>{c}</span>)}<span class="char">&nbsp;</span>{[...last].map((c, i) => <span class:list={['char', { move: i === 0 }]}>{c}</span>)}</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="header-menu details">
+          {nav.map((n) => (
+            <li><a href={url(n.href)} class:list={{ active: active(n.href) }} aria-current={active(n.href) ? (path === url(n.href) ? 'page' : 'true') : undefined}>{n.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer details">
+      <div>
+        <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
+        <a href={site.github} target="_blank" rel="noopener">GitHub<span class="sr"> (opens in a new tab)</span></a>
+      </div>
+      <div>© {new Date().getFullYear()} {site.name}</div>
+      <div><a href={site.resume} target="_blank" rel="noopener">Resume<span class="sr"> (opens in a new tab)</span></a></div>
+    </footer>
+    <script>import '../scripts/motion';</script>
+  </body>
+</html>

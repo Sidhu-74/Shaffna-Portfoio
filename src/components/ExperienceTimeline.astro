@@ -1,0 +1,36 @@
+---
+/**
+ * Unique editorial Experience & Timeline band using the site's strict
+ * monochrome palette: monumental serif years on the left, vertical hairline
+ * spine with geometric nodes in the center, and organisation details right.
+ */
+import { timeline } from '../data/info';
+---
+<section class="experience-band" aria-labelledby="experience-band-title">
+  <div class="experience-head main-grid">
+    <h2 id="experience-band-title" class="details" data-title>Professional experience</h2>
+    <p class="h4 col-right experience-lead" data-lines>Chronology of roles, specialist training and engineering foundations.</p>
+  </div>
+
+  <ol class="timeline">
+    <span class="timeline-spine" aria-hidden="true"></span>
+    {timeline.map((item) => (
+      <li class="timeline-row main-grid" data-timeline>
+        <div class="timeline-year h3">{item.year}</div>
+        <div class="timeline-node-col" aria-hidden="true">
+          <span class="timeline-node"></span>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-meta">
+            <span class="details timeline-kind">{item.kind}</span>
+          </div>
+          <h3 class="h2 timeline-org">{item.organization}</h3>
+          <p class="h4 timeline-role">{item.role}</p>
+          <ul class="timeline-points text">
+            {item.highlights.map((pt) => <li>{pt}</li>)}
+          </ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
